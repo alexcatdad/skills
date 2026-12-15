@@ -4,11 +4,7 @@ license: MIT
 description: Write, edit, review or shrink agent-facing instructions (AGENTS.md, CLAUDE.md, SKILL.md, hook rules). Use before changing any of them.
 ---
 
-ALWAYS one statement per line, starting with a keyword: NEVER, ALWAYS, IF … ELSE, WHILE, FOR EACH, ON END, DO
-ALWAYS fragments: trigger, colon, action; slashes for alternatives; no filler words
-ALWAYS write for an agent reader; the owner edits these files only through agents
-NEVER prose, bullets, emphasis, headings as structure, or a softer DON'T tier
-NEVER a line that needs another line to be read correctly
+Write concise, plain-language instructions. Group related rules under short headings when useful. State the outcome, when the instruction applies and any permission boundaries. Reserve absolute wording for hard constraints. Keep preferences flexible and preserve the owner’s conventions. Avoid prescribing steps unless the procedure matters.
 DO include paths, architecture or exact commands when needed to run or verify the task
 
 FOR EACH rule: one home
