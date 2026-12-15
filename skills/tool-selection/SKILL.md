@@ -7,7 +7,7 @@ description: Recommend a tool, library, language, framework, or stack for a defi
 NEVER pick from memory or habit; NEVER default to Python, Node or the most popular option
 NEVER install or scaffold a candidate before the owner answers
 IF the project already uses a tool for this: use it, stop here
-IF the goal is unclear: use clarify before comparing tools
+IF the goal is unclear: ask before comparing tools
 DO list constraints first: platform, runtimes already installed, performance, maintenance, licence
 IF a constraint is unknown and changes the answer: ask one question
 DO research 2-3 candidates with the session browser/search: primary docs, source repo, release dates, open issues; ignore ranked or sponsored lists

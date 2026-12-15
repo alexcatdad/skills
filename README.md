@@ -8,8 +8,6 @@ belong in their owning projects.
 | `realistic-3d-modeling` | Build orbitable 3D assets from references and verify their appearance through matched renders and independent visual review. |
 | `agent-instructions` | Write and edit agent-facing instructions in plain language, and place each rule in the global file, a skill or a hook. |
 | `tool-selection` | Research and recommend a tool, library, language or stack before one is chosen. |
-| `clarify` | Settle goal, scope and done-criteria one question at a time before building. |
-| `artifact` | Create a private native artifact for live progress, dashboards, visuals, or reports. Invoke with `$artifact` in Codex or `/artifact` in Claude Code once configured. |
 | `codespace-sandbox` | Run bounded tests/builds in a disposable GitHub Codespace with a $0-budget check, results, and verified cleanup. |
 
 Each complete package lives in `skills/<name>/`, including its scripts and assets.
@@ -32,7 +30,7 @@ gh skill install alexcatdad/skills
 Install a reviewed immutable commit (replace the placeholder with its full SHA):
 
 ```sh
-for name in agent-instructions tool-selection clarify artifact; do gh skill install alexcatdad/skills "$name" --pin REVIEWED_COMMIT_SHA --dir "$HOME/.agents/skills"; done
+for name in agent-instructions tool-selection; do gh skill install alexcatdad/skills "$name" --pin REVIEWED_COMMIT_SHA --dir "$HOME/.agents/skills"; done
 gh skill install alexcatdad/skills codespace-sandbox --pin REVIEWED_COMMIT_SHA --dir "$HOME/.agents/skills"
 chmod 755 "$HOME/.agents/skills/codespace-sandbox/scripts/run.sh"
 ```
@@ -51,7 +49,7 @@ For a disposable local package check:
 
 ```sh
 skill_fixture=$(mktemp -d)
-for name in agent-instructions tool-selection clarify artifact; do gh skill install . "$name" --from-local --dir "$skill_fixture"; done
+for name in agent-instructions tool-selection; do gh skill install . "$name" --from-local --dir "$skill_fixture"; done
 gh skill install . codespace-sandbox --from-local --dir "$skill_fixture"
 rm -rf -- "$skill_fixture"
 ```
@@ -65,8 +63,8 @@ gh skill publish --dry-run
 
 The checks validate package structure, frontmatter, executable permissions and
 shell syntax, then exercise the existing synthetic behavior tests. CI runs on
-Linux and macOS. Artifact behavior inside agent clients and live Codespaces
-provisioning require separate verification. The Codespaces tests use mocked CLI
+Linux and macOS. Live Codespaces
+provisioning requires separate verification. The Codespaces tests use mocked CLI
 responses and synthetic fixtures. Live execution requires separate Codespaces
 permissions and a user-confirmed $0 Codespaces budget that stops usage at the limit; without that
 confirmation the helper refuses creation. See [the skill](skills/codespace-sandbox/SKILL.md) for invocation
