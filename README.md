@@ -5,6 +5,7 @@ belong in their owning projects.
 
 | Skill | Purpose |
 | --- | --- |
+| `environment-preflight` | Verify task prerequisites in the actual execution environment before relying on them. |
 | `realistic-3d-modeling` | Build orbitable 3D assets from references and verify their appearance through matched renders and independent visual review. |
 | `agent-instructions` | Write and edit agent-facing instructions in plain language, and place each rule in the global file, a skill or a hook. |
 | `tool-selection` | Research and recommend a tool, library, language or stack before one is chosen. |
